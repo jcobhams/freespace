@@ -10,7 +10,15 @@ It shows what it would remove before it removes anything. A plain `freespace` is
 curl -fsSL https://raw.githubusercontent.com/jcobhams/freespace/master/install.sh | bash
 ```
 
-This downloads freespace into `~/.local/share/freespace` and links the `freespace` command into `~/.local/bin`. It also links the agent skill into every AI coding agent it finds, as described in [Use it from an AI agent](#use-it-from-an-ai-agent). Run the same command again to update.
+This downloads freespace into `~/.local/share/freespace` and links the `freespace` command into `~/.local/bin`. If `~/.local/bin` isn't on your PATH yet, it asks whether to add it to your shell's startup file (`~/.zshrc`, `~/.bash_profile` or fish's `conf.d/freespace.fish`), so `freespace` works in the next terminal you open. It also links the agent skill into every AI coding agent it finds, as described in [Use it from an AI agent](#use-it-from-an-ai-agent). Run the same command again to update.
+
+To answer the PATH question up front, pass `--path` to add it or `--no-path` to leave your startup files alone:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jcobhams/freespace/master/install.sh | bash -s -- --no-path
+```
+
+With no terminal to ask on, as in CI and most AI agents, the installer doesn't wait for an answer: it leaves your startup files alone unless you pass `--path`. Scripts and agents should still pass `--path` or `--no-path`, because some agents run commands in a terminal, where the question would wait for someone to answer it.
 
 To uninstall:
 
@@ -18,7 +26,7 @@ To uninstall:
 curl -fsSL https://raw.githubusercontent.com/jcobhams/freespace/master/install.sh | bash -s -- --uninstall
 ```
 
-`FREESPACE_BIN` changes where the command goes, `FREESPACE_HOME` changes where the download goes, and `FREESPACE_REF` installs a branch or tag other than `master`. The installer never replaces a folder it didn't create.
+`FREESPACE_BIN` changes where the command goes, `FREESPACE_HOME` changes where the download goes, and `FREESPACE_REF` installs a branch or tag other than `master`. The installer never replaces a folder it didn't create. Uninstalling takes out the PATH line it added, unless other commands still live in that folder.
 
 If you'd rather work from a clone, run the installer from it. The links then point into the clone, so `git pull` updates them:
 
